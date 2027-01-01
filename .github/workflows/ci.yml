@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe control
+        run: |
+          if [ -f probe/pending-ci ]; then
+            echo "pending probe requested; sleeping"
+            sleep 600
+          fi
+          if [ -f probe/fail-ci ]; then
+            echo "failure probe requested"
+            exit 1
+          fi
+          echo "ci ok"
